@@ -22,13 +22,15 @@
     url: "{{ gitlab_runner_script_url }}"
     dest: /tmp/gitlab-runner-script.sh
     mode: "750"
-  when: not gitlab_runner_repository_file_status.stat.exists
+  when:
+    - not gitlab_runner_repository_file_status.stat.exists
 
 - name: Run repository installation script
   ansible.builtin.command:
     cmd: /tmp/gitlab-runner-script.sh
     creates: "{{ gitlab_runner_repository_file }}"
-  when: not gitlab_runner_repository_file_status.stat.exists
+  when:
+    - not gitlab_runner_repository_file_status.stat.exists
 
 - name: Install gitlab-runner
   ansible.builtin.package:
