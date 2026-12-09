@@ -64,7 +64,7 @@ gitlab_runner_executor: docker
 gitlab_runner_docker_image: "alpine:latest"
 
 # The version of the GitLab runner to install.
-gitlab_runner_version: "16.3.1"
+gitlab_runner_version: "19.6.2"
 
 # Set the amount of concurrent jobs.
 gitlab_runner_concurrency: "{{ ansible_facts['processor_vcpus'] }}"
@@ -98,7 +98,7 @@ This role has been tested on these [container images](https://hub.docker.com/u/r
 
 |container|tags|
 |---------|----|
-|[EL](https://hub.docker.com/r/robertdebock/enterpriselinux)|9|
+|[EL](https://hub.docker.com/r/robertdebock/enterpriselinux)|all|
 
 The minimum version of Ansible (ansible-core) required is 2.20, tests are done with the latest release of ansible-core.
 
